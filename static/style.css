@@ -1,0 +1,326 @@
+/* ── Global ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #f5f5f5;
+  color: #222;
+}
+
+/* ── Layout ── */
+.container {
+  max-width: 620px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ── Progress counter + bar ── */
+.progress-block {
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.progress-counter {
+  font-size: 2.4rem;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #1e7e34;
+}
+
+.progress-counter span {
+  font-size: 1rem;
+  font-weight: normal;
+  color: #555;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-wrap {
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #2e7d32;
+  transition: width 0.3s;
+  min-width: 0;
+}
+
+/* ── Summary counts ── */
+.summary { margin-bottom: 1rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  margin-right: 0.3rem;
+}
+
+.badge.open          { background: #e8f0fe; color: #1a56c4; border-color: #b3c9f7; }
+.badge.done-badge    { background: #e6f4ea; color: #1e7e34; border-color: #a8d5b0; }
+.badge.overdue-badge { background: #fce8e8; color: #b91c1c; border-color: #f5b8b8; }
+
+/* ── Add form ── */
+.add-form {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.add-form input,
+.add-form select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #bbb;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.add-form input[type="text"] { flex: 1 1 160px; }
+
+/* "Reminder: [datetime input]" label inline in the form */
+.reminder-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: #444;
+  white-space: nowrap;
+}
+.reminder-label input { margin: 0; }
+
+.add-form button {
+  padding: 0.4rem 1rem;
+  background: #1a56c4;
+  color: #fff;
+  border: none;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.add-form button:hover { background: #1440a0; }
+
+/* ── Filter tabs ── */
+.filter-nav {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.filter-nav a {
+  text-decoration: none;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: #555;
+  border: 1px solid transparent;
+  border-bottom: none;
+  margin-bottom: -1px;
+}
+
+.filter-nav a:hover  { color: #222; background: #eee; }
+.filter-nav a.active { background: #fff; border-color: #ccc; color: #222; font-weight: bold; }
+
+/* ── Task list ── */
+.task-list { list-style: none; }
+
+.task-item {
+  display: flex;
+  flex-wrap: wrap;              /* let attachments row wrap below */
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.4rem;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+/* Make info and actions sit on the same first line */
+.task-item > .task-info   { flex: 1 1 200px; }
+.task-item > .task-actions { flex-shrink: 0; margin-top: 0.1rem; }
+
+/* Overdue row — red left border */
+.task-item.overdue {
+  border-left: 3px solid #c00;
+  background: #fff5f5;
+}
+
+/* Done row — green background + green left border */
+.task-item.done {
+  border-left: 3px solid #2e7d32;
+  background: #f0faf1;
+}
+
+/* Cross out completed task title */
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-info { display: flex; flex-direction: column; }
+
+.task-due {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.overdue-label {
+  margin-left: 0.4rem;
+  font-weight: bold;
+  color: #c00;
+}
+
+/* ── Priority badges ── */
+.priority-badge {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  margin-right: 0.3rem;
+}
+
+.priority-high   { background: #fce8e8; color: #b91c1c; border-color: #f5b8b8; }
+.priority-medium { background: #fef9e7; color: #92610a; border-color: #f0d9a0; }
+.priority-low    { background: #e6f4ea; color: #1e7e34; border-color: #a8d5b0; }
+
+/* ── Action buttons ── */
+.task-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
+
+.task-actions form { margin: 0; }
+
+.btn-done, .btn-delete {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #bbb;
+  background: #f0f0f0;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.btn-done:hover   { background: #d4edda; border-color: #9fcaab; }
+.btn-delete:hover { background: #f8d7da; border-color: #f1a5aa; color: #991b1b; }
+
+/* ── Reminder banner ── */
+.reminder-banner {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fff3cd;
+  border: 1px solid #f0a500;
+  border-left: 4px solid #f0a500;
+  padding: 0.7rem 1rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #5a3e00;
+  white-space: pre-line;   /* so \n line-breaks render */
+  max-width: 480px;
+  width: calc(100% - 2rem);
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.reminder-banner button {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #c8860a;
+  background: #fff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: #5a3e00;
+}
+.reminder-banner button:hover { background: #fde8a0; }
+
+/* ── Empty state ── */
+.empty { color: #999; font-style: italic; }
+.empty a { color: #1a56c4; }
+
+/* ── Attachments ── */
+.attachments {
+  width: 100%;          /* force onto its own line inside flex-wrap */
+  border-top: 1px solid #eee;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.file-list {
+  list-style: none;
+  margin-bottom: 0.4rem;
+}
+
+.file-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0;
+}
+
+.file-list a {
+  color: #1a56c4;
+  text-decoration: none;
+}
+.file-list a:hover { text-decoration: underline; }
+
+.inline-form { display: inline; margin: 0; }
+
+.btn-remove-file {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  line-height: 1;
+}
+.btn-remove-file:hover { color: #c00; }
+
+.upload-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.file-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #555;
+}
+
+.btn-attach {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #bbb;
+  background: #f0f0f0;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.btn-attach:hover { background: #e0e0e0; }

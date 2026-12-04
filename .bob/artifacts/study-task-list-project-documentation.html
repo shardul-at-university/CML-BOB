@@ -1,0 +1,566 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Study Task List — Project Documentation</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #1f2328;
+    background: #fff;
+    padding: 2.5rem 2rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .cover {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    border-bottom: 2px solid #1a56c4;
+    margin-bottom: 2.5rem;
+  }
+  .cover h1 { font-size: 2rem; color: #1a56c4; margin-bottom: 0.4rem; }
+  .cover .subtitle { font-size: 1rem; color: #555; margin-bottom: 0.5rem; }
+  .cover .author { font-size: 0.95rem; font-weight: bold; color: #222; margin-bottom: 0.4rem; }
+  .cover .meta { font-size: 0.82rem; color: #777; margin-bottom: 0.8rem; }
+  .cover .meta span { margin: 0 0.6rem; }
+  .cover .repo-link { font-size: 0.85rem; }
+  .cover .repo-link a { color: #1a56c4; }
+
+  .toc { margin-bottom: 2.5rem; }
+  .toc h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: #555; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; margin-bottom: 0.6rem; }
+  .toc ol { padding-left: 1.4rem; }
+  .toc li { margin-bottom: 0.2rem; font-size: 0.88rem; }
+
+  h2.section-title { font-size: 1.1rem; color: #1a56c4; border-bottom: 1px solid #c8d8f7; padding-bottom: 0.3rem; margin: 2rem 0 0.8rem; }
+  h3 { font-size: 0.95rem; margin: 1.1rem 0 0.4rem; color: #333; }
+  p  { margin-bottom: 0.6rem; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.82rem; }
+  th { background: #1a56c4; color: #fff; padding: 0.4rem 0.6rem; text-align: left; }
+  td { padding: 0.35rem 0.6rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9ff; }
+
+  pre { background: #f4f4f4; border: 1px solid #ddd; border-left: 3px solid #1a56c4; padding: 0.7rem 0.9rem; font-family: "Courier New", monospace; font-size: 0.78rem; white-space: pre-wrap; margin-bottom: 0.8rem; overflow-x: auto; }
+  code { font-family: "Courier New", monospace; font-size: 0.82rem; background: #f0f0f0; padding: 0 0.25rem; border-radius: 2px; }
+
+  .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.72rem; font-weight: bold; margin: 0 0.1rem; border: 1px solid; }
+  .badge-blue   { background: #e8f0fe; color: #1a56c4; border-color: #b3c9f7; }
+  .badge-green  { background: #e6f4ea; color: #1e7e34; border-color: #a8d5b0; }
+  .badge-red    { background: #fce8e8; color: #b91c1c; border-color: #f5b8b8; }
+  .badge-yellow { background: #fef9e7; color: #92610a; border-color: #f0d9a0; }
+
+  .diagram { margin: 1rem 0; text-align: center; }
+  .diagram svg { max-width: 100%; }
+
+  .mock-container { margin: 1rem 0; }
+  .mock-label { font-size: 0.75rem; color: #777; margin-bottom: 0.3rem; font-style: italic; }
+  .mock { border: 1px solid #ccc; background: #f9f9f9; padding: 0.8rem 1rem; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; }
+  .mock h4 { font-size: 1.1rem; margin-bottom: 0.4rem; color: #111; }
+  .mock .prog-wrap { background: #e5e7eb; height: 10px; margin: 0.3rem 0 0.6rem; border-radius: 2px; overflow: hidden; }
+  .mock .prog-fill { height: 10px; background: #2e7d32; }
+  .mock .summary-row { margin-bottom: 0.5rem; }
+  .mock .pill { display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid #ccc; border-radius: 3px; font-size: 0.72rem; margin-right: 0.25rem; }
+  .mock .pill-blue   { background: #e8f0fe; color: #1a56c4; border-color: #b3c9f7; }
+  .mock .pill-green  { background: #e6f4ea; color: #1e7e34; border-color: #a8d5b0; }
+  .mock .mock-form { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .mock .mock-form input, .mock .mock-form select { padding: 0.2rem 0.4rem; border: 1px solid #bbb; font-size: 11px; background: #fff; }
+  .mock .mock-form button { padding: 0.2rem 0.6rem; background: #1a56c4; color: #fff; border: none; font-size: 11px; cursor: default; }
+  .mock .tab-row { display: flex; gap: 0; border-bottom: 1px solid #ccc; margin-bottom: 0.5rem; }
+  .mock .tab { padding: 0.2rem 0.6rem; font-size: 11px; color: #555; border: 1px solid transparent; border-bottom: none; margin-bottom: -1px; }
+  .mock .tab.active { background: #fff; border-color: #ccc; color: #222; font-weight: bold; }
+  .mock .task-row { display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.4rem; border: 1px solid #ddd; margin-bottom: 0.25rem; background: #fff; }
+  .mock .task-row.done-row { background: #f0faf1; border-left: 2px solid #2e7d32; }
+  .mock .task-row.overdue-row { background: #fff5f5; border-left: 2px solid #c00; }
+  .mock .task-info { flex: 1; }
+  .mock .task-title { font-weight: bold; font-size: 11px; }
+  .mock .task-title s { color: #aaa; font-weight: normal; }
+  .mock .task-meta { font-size: 10px; color: #777; }
+  .mock .task-btns button { padding: 0.1rem 0.4rem; border: 1px solid #bbb; background: #f0f0f0; font-size: 10px; margin-left: 0.2rem; cursor: default; }
+  .mock .pri { display: inline-block; padding: 0 0.3rem; border: 1px solid #ccc; border-radius: 2px; font-size: 10px; font-weight: bold; margin-right: 0.2rem; }
+  .mock .pri-high { background: #fce8e8; color: #b91c1c; border-color: #f5b8b8; }
+  .mock .pri-med  { background: #fef9e7; color: #92610a; border-color: #f0d9a0; }
+  .mock .pri-low  { background: #e6f4ea; color: #1e7e34; border-color: #a8d5b0; }
+  .mock .att-section { width: 100%; border-top: 1px solid #eee; margin-top: 0.3rem; padding-top: 0.25rem; font-size: 10px; color: #555; }
+  .mock .reminder-banner { background: #fff3cd; border: 1px solid #f0a500; border-left: 3px solid #f0a500; padding: 0.4rem 0.7rem; margin-top: 0.5rem; font-size: 11px; color: #5a3e00; display: flex; justify-content: space-between; align-items: center; }
+
+  ul.feat-list { padding-left: 1.4rem; margin-bottom: 0.8rem; }
+  ul.feat-list li { margin-bottom: 0.3rem; }
+
+  .callout { border-left: 3px solid #1a56c4; background: #f0f4ff; padding: 0.6rem 0.9rem; margin: 0.8rem 0; font-size: 0.85rem; }
+  .callout.warn { border-color: #f0a500; background: #fff9ec; }
+  .callout.ok   { border-color: #2e7d32; background: #f0faf1; }
+
+  footer { text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.75rem; color: #aaa; }
+  footer a { color: #1a56c4; }
+</style>
+</head>
+<body>
+
+
+<div class="cover">
+  <h1>Study Task List</h1>
+  <div class="subtitle">Project Documentation</div>
+  <div class="author">Shardul Kulkarni</div>
+  <div class="meta">
+    <span>SRH University · Computer and Media Lab · 2026</span>
+    <span>·</span>
+    <span>Built with IBM Bob</span>
+    <span>·</span>
+    <span>Python / Flask / SQLite</span>
+  </div>
+  <div class="repo-link">
+    GitHub: <a href="https://github.com/shardul-at-university/CML-BOB">https://github.com/shardul-at-university/CML-BOB</a>
+  </div>
+</div>
+
+
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li>Project Overview</li>
+    <li>Technology Stack</li>
+    <li>Application Architecture</li>
+    <li>Database Schema</li>
+    <li>API Routes Reference</li>
+    <li>Application Workflow</li>
+    <li>Feature Summary</li>
+    <li>File Structure</li>
+    <li>Setup &amp; Installation</li>
+    <li>Running the Application</li>
+    <li>Testing &amp; Validation</li>
+    <li>UI Screenshots</li>
+    <li>AI-Assisted Development Notes</li>
+  </ol>
+</div>
+
+
+
+<h2 class="section-title">1. Project Overview</h2>
+<p>
+  <strong>Study Task List</strong> is a lightweight, single-page web application built by
+  <strong>Shardul Kulkarni</strong> that helps students organise their study tasks. Users can
+  create tasks with a due date, priority level, and optional reminder. Each task can have one
+  or more files attached to it. A live progress bar and counter provide visual motivation.
+</p>
+<p>
+  The application was built iteratively using <strong>IBM Bob</strong> (AI-assisted development),
+  following the Ask → Plan → Agent → Review workflow described in the SRH
+  Computer and Media Lab workshop material.
+</p>
+<div class="callout ok">
+  <strong>Repository:</strong> <a href="https://github.com/shardul-at-university/CML-BOB">https://github.com/shardul-at-university/CML-BOB</a>
+</div>
+<div class="callout">
+  <strong>Goal:</strong> Demonstrate how a fully functional, database-backed web app can be
+  built and improved incrementally with AI assistance while the developer remains in full
+  control of every change.
+</div>
+
+
+
+<h2 class="section-title">2. Technology Stack</h2>
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Version / Notes</th></tr>
+  <tr><td>Language</td><td>Python</td><td>3.10+ (stdlib only beyond Flask)</td></tr>
+  <tr><td>Web Framework</td><td>Flask</td><td>&gt;= 3.0 — routing, templates, dev server</td></tr>
+  <tr><td>Database</td><td>SQLite</td><td>Via Python stdlib <code>sqlite3</code> — no extra install</td></tr>
+  <tr><td>Templating</td><td>Jinja2</td><td>Bundled with Flask — single <code>index.html</code></td></tr>
+  <tr><td>Styling</td><td>Plain CSS</td><td>Arial font, one <code>style.css</code> file, no frameworks</td></tr>
+  <tr><td>JavaScript</td><td>Minimal inline JS</td><td>Reminder polling only — <code>fetch()</code> + <code>setInterval</code></td></tr>
+  <tr><td>File storage</td><td>Local filesystem</td><td><code>uploads/</code> folder, UUID filenames</td></tr>
+  <tr><td>Dev tooling</td><td>IBM Bob (AI IDE)</td><td>Ask / Plan / Agent modes</td></tr>
+</table>
+<div class="callout">
+  <strong>Dependency note:</strong> The only <code>pip</code> install needed is <code>Flask&gt;=3.0</code>.
+  Everything else (SQLite, uuid, os, datetime) is part of the Python standard library.
+</div>
+
+
+
+<h2 class="section-title">3. Application Architecture</h2>
+<p>The application follows a classic server-side MVC pattern — there is no client-side framework.</p>
+
+<div class="diagram">
+  <svg width="680" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="12">
+    <rect x="20" y="70" width="120" height="70" rx="4" fill="#e8f0fe" stroke="#1a56c4" stroke-width="1.5"></rect>
+    <text x="80" y="101" text-anchor="middle" font-weight="bold" fill="#1a56c4">Browser</text>
+    <text x="80" y="117" text-anchor="middle" fill="#444" font-size="10">HTML + CSS</text>
+    <text x="80" y="130" text-anchor="middle" fill="#444" font-size="10">Minimal JS (reminders)</text>
+    <line x1="140" y1="105" x2="200" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="170" y="97" text-anchor="middle" fill="#555" font-size="10">HTTP req</text>
+    <rect x="200" y="55" width="140" height="100" rx="4" fill="#fff3cd" stroke="#f0a500" stroke-width="1.5"></rect>
+    <text x="270" y="90" text-anchor="middle" font-weight="bold" fill="#92610a">Flask (app.py)</text>
+    <text x="270" y="107" text-anchor="middle" fill="#555" font-size="10">Routes &amp; business logic</text>
+    <text x="270" y="121" text-anchor="middle" fill="#555" font-size="10">Jinja2 render_template</text>
+    <text x="270" y="135" text-anchor="middle" fill="#555" font-size="10">File upload / serve</text>
+    <line x1="200" y1="118" x2="140" y2="118" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="170" y="130" text-anchor="middle" fill="#555" font-size="10">HTML resp</text>
+    <line x1="340" y1="105" x2="400" y2="105" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="370" y="97" text-anchor="middle" fill="#555" font-size="10">SQL</text>
+    <line x1="400" y1="118" x2="340" y2="118" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <text x="370" y="132" text-anchor="middle" fill="#555" font-size="10">Rows</text>
+    <rect x="400" y="70" width="110" height="70" rx="4" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.5"></rect>
+    <text x="455" y="101" text-anchor="middle" font-weight="bold" fill="#1e7e34">SQLite</text>
+    <text x="455" y="117" text-anchor="middle" fill="#444" font-size="10">tasks.db</text>
+    <text x="455" y="130" text-anchor="middle" fill="#444" font-size="10">tasks + attachments</text>
+    <line x1="270" y1="155" x2="270" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"></line>
+    <rect x="195" y="175" width="150" height="30" rx="4" fill="#fce8e8" stroke="#b91c1c" stroke-width="1.5"></rect>
+    <text x="270" y="194" text-anchor="middle" fill="#b91c1c" font-weight="bold" font-size="11">uploads/ (filesystem)</text>
+    <line x1="80" y1="70" x2="80" y2="30" stroke="#888" stroke-width="1"></line>
+    <line x1="80" y1="30" x2="270" y2="30" stroke="#888" stroke-width="1" marker-end="url(#arr2)"></line>
+    <text x="175" y="22" text-anchor="middle" fill="#888" font-size="10">GET /api/reminders (every 30s)</text>
+    <defs>
+      <marker id="arr"><path d="M0,0 L0,6 L8,3 z" fill="#555"></path></marker>
+      <marker id="arr2"><path d="M0,0 L0,6 L8,3 z" fill="#888"></path></marker>
+    </defs>
+  </svg>
+</div>
+
+<h3>Key architectural decisions</h3>
+<ul class="feat-list">
+  <li><strong>Server-side rendering:</strong> all HTML is generated by Jinja2 — no React, no Vue, no build step.</li>
+  <li><strong>Post-Redirect-Get:</strong> every mutating action POSTs then redirects, preventing duplicate submissions on refresh.</li>
+  <li><strong>Per-request DB connection:</strong> <code>get_db()</code> opens one connection per Flask request context via <code>g</code>, closed automatically by <code>teardown_appcontext</code>.</li>
+  <li><strong>UUID file storage:</strong> uploaded files are renamed to a UUID hex string to prevent path traversal and filename collisions.</li>
+  <li><strong>Polling for reminders:</strong> a tiny inline script calls <code>GET /api/reminders</code> on page load and every 30 seconds, showing an in-page banner.</li>
+</ul>
+
+
+
+<h2 class="section-title">4. Database Schema</h2>
+<h3>Table: <code>tasks</code></h3>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th><th>Purpose</th></tr>
+  <tr><td>id</td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Unique row identifier</td></tr>
+  <tr><td>title</td><td>TEXT</td><td>NOT NULL</td><td>Task name entered by the user</td></tr>
+  <tr><td>due_date</td><td>TEXT</td><td>NOT NULL</td><td>ISO date (YYYY-MM-DD)</td></tr>
+  <tr><td>priority</td><td>TEXT</td><td>NOT NULL DEFAULT 'Medium'</td><td>'High', 'Medium', or 'Low'</td></tr>
+  <tr><td>reminder_at</td><td>TEXT</td><td>nullable</td><td>ISO datetime (YYYY-MM-DDTHH:MM) — optional reminder</td></tr>
+  <tr><td>done</td><td>INTEGER</td><td>NOT NULL DEFAULT 0</td><td>0 = open, 1 = completed</td></tr>
+  <tr><td>created_at</td><td>TEXT</td><td>DEFAULT (datetime('now'))</td><td>Timestamp set by SQLite at insert</td></tr>
+</table>
+
+<h3>Table: <code>attachments</code></h3>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th><th>Purpose</th></tr>
+  <tr><td>id</td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Unique row identifier</td></tr>
+  <tr><td>task_id</td><td>INTEGER</td><td>NOT NULL, FK → tasks(id)</td><td>Links the file to a task</td></tr>
+  <tr><td>stored_name</td><td>TEXT</td><td>NOT NULL</td><td>UUID filename saved to <code>uploads/</code></td></tr>
+  <tr><td>original_name</td><td>TEXT</td><td>NOT NULL</td><td>Original filename shown to the user</td></tr>
+</table>
+
+<div class="callout">
+  <strong>Migration strategy:</strong> <code>init_db()</code> uses <code>CREATE TABLE IF NOT EXISTS</code> so it is safe to call repeatedly. New columns are added via <code>ALTER TABLE … ADD COLUMN</code> wrapped in a <code>try/except sqlite3.OperationalError</code>, so existing databases upgrade automatically without data loss.
+</div>
+
+
+
+<h2 class="section-title">5. API Routes Reference</h2>
+<table>
+  <tr><th>Method</th><th>Path</th><th>Description</th><th>Redirects to</th></tr>
+  <tr><td>GET</td><td>/</td><td>Render main page. Accepts <code>?filter=all|open|done|overdue</code></td><td>—</td></tr>
+  <tr><td>POST</td><td>/add</td><td>Add a new task (ignores blank titles)</td><td>/</td></tr>
+  <tr><td>POST</td><td>/done/&lt;id&gt;</td><td>Toggle done/undone on a task</td><td>/?filter=…</td></tr>
+  <tr><td>POST</td><td>/delete/&lt;id&gt;</td><td>Delete task + all its attachment files from disk</td><td>/?filter=…</td></tr>
+  <tr><td>POST</td><td>/upload/&lt;id&gt;</td><td>Upload one or more files and attach to task</td><td>/?filter=…</td></tr>
+  <tr><td>GET</td><td>/files/&lt;stored_name&gt;</td><td>Serve an uploaded file (opens in browser)</td><td>—</td></tr>
+  <tr><td>POST</td><td>/delete_file/&lt;id&gt;</td><td>Remove a single attachment from disk and DB</td><td>/?filter=…</td></tr>
+  <tr><td>GET</td><td>/api/reminders</td><td>Return JSON array of due reminder task titles</td><td>— (JSON)</td></tr>
+</table>
+
+
+
+<h2 class="section-title">6. Application Workflow</h2>
+
+<h3>Adding a task</h3>
+<pre>User fills in: title, due date, priority (High/Medium/Low), optional reminder datetime
+  → POST /add
+  → Flask validates: title not blank, priority in allowed values
+  → INSERT INTO tasks …
+  → redirect to /</pre>
+
+<h3>Completing a task</h3>
+<pre>User clicks "Done"
+  → POST /done/&lt;id&gt;
+  → Flask reads current done value → flips 0↔1
+  → UPDATE tasks SET done = ? WHERE id = ?
+  → redirect (row turns green, title struck through)</pre>
+
+<h3>Reminder flow</h3>
+<pre>On page load + every 30 seconds:
+  JS → GET /api/reminders
+  Flask → SELECT title FROM tasks WHERE done=0 AND reminder_at &lt;= now()
+  → returns JSON ["Task A", "Task B"]
+  JS → if list not empty: show amber banner at bottom of page
+  User clicks Dismiss → banner hidden</pre>
+
+<h3>File attachment flow</h3>
+<pre>User selects file(s) in the upload form on a task row
+  → POST /upload/&lt;task_id&gt; (multipart/form-data)
+  → Flask loops over uploaded files:
+      ext = file extension
+      stored_name = uuid4().hex + ext
+      save to uploads/stored_name
+      INSERT INTO attachments (task_id, stored_name, original_name)
+  → redirect back
+  On render: file list shown as numbered links → /files/&lt;stored_name&gt;</pre>
+
+<h3>Overdue detection</h3>
+<pre>Server computes today = date.today().isoformat() on every GET /
+Tasks where due_date &lt; today AND done = 0  →  CSS class "overdue"
+  → red left border + "Overdue!" label</pre>
+
+
+
+<h2 class="section-title">7. Feature Summary</h2>
+<table>
+  <tr><th>Feature</th><th>How it works</th></tr>
+  <tr><td><span class="badge badge-blue">Add task</span></td><td>Form with title, due date, priority, optional reminder. Blank titles silently ignored.</td></tr>
+  <tr><td><span class="badge badge-green">Priority</span></td><td>High / Medium / Low dropdown. Colour-coded badge (red / yellow / green) on each row.</td></tr>
+  <tr><td><span class="badge badge-blue">Filter tabs</span></td><td>All / Open / Done / Overdue — server-side filter via query param. Active tab stays after action.</td></tr>
+  <tr><td><span class="badge badge-red">Overdue highlight</span></td><td>Red left border + "Overdue!" label for undone tasks past their due date.</td></tr>
+  <tr><td><span class="badge badge-green">Done toggle</span></td><td>Marks row green, strikes through title. Click Undo to revert.</td></tr>
+  <tr><td><span class="badge badge-yellow">Reminder</span></td><td>Optional datetime-local field. JS polls /api/reminders every 30 s — amber banner appears when due.</td></tr>
+  <tr><td><span class="badge badge-blue">File attachments</span></td><td>Upload multiple files per task. Numbered list of clickable links. Remove button per file.</td></tr>
+  <tr><td><span class="badge badge-green">Progress counter</span></td><td>Large "X / Y tasks completed" counter + % label above the list.</td></tr>
+  <tr><td><span class="badge badge-green">Progress bar</span></td><td>Green fill bar width = done/total %. Server-rendered — no JS needed.</td></tr>
+  <tr><td><span class="badge badge-blue">Delete</span></td><td>Removes task from DB and all its attachment files from disk atomically.</td></tr>
+</table>
+
+
+
+<h2 class="section-title">8. File Structure</h2>
+<pre>IBM_Bob_Project/
+├── app.py                  # Flask application — all routes, DB logic, file handling
+├── templates/
+│   └── index.html          # Single Jinja2 template (the entire UI)
+├── static/
+│   └── style.css           # All styles — Arial font, clean minimal look
+├── uploads/                # Uploaded attachment files (auto-created; git-ignored)
+├── tasks.db                # SQLite database (auto-created on first run; git-ignored)
+├── requirements.txt        # Flask&gt;=3.0 only
+├── README.md               # Quick-start guide
+└── AGENTS.md               # IBM Bob project rules — schema, routes, coding standards</pre>
+
+
+
+<h2 class="section-title">9. Setup &amp; Installation</h2>
+
+<h3>Prerequisites</h3>
+<ul class="feat-list">
+  <li>Python 3.10 or higher</li>
+  <li>pip (bundled with Python)</li>
+  <li>A terminal (PowerShell, bash, or cmd)</li>
+</ul>
+
+<h3>Steps</h3>
+<pre>
+# 1. Clone the repository
+git clone https://github.com/shardul-at-university/CML-BOB
+cd CML-BOB
+
+# 2. Create a virtual environment (recommended)
+python -m venv venv
+
+# 3. Activate it
+#    Windows:
+venv\Scripts\activate
+#    macOS / Linux:
+source venv/bin/activate
+
+# 4. Install Flask
+pip install -r requirements.txt
+</pre>
+
+<div class="callout warn">
+  <strong>Note:</strong> Do <em>not</em> expose this app to the public internet using Flask's
+  built-in development server. For production use, deploy behind Gunicorn and Nginx.
+</div>
+
+
+
+<h2 class="section-title">10. Running the Application</h2>
+<pre>
+python app.py
+</pre>
+<p>Flask will print:</p>
+<pre>
+ * Running on http://127.0.0.1:5000
+ * Debug mode: on
+</pre>
+<p>Open your browser and go to <strong>http://localhost:5000</strong></p>
+<p>
+  On first run, <code>init_db()</code> automatically creates <code>tasks.db</code> and the
+  <code>uploads/</code> folder. No manual database setup is required.
+</p>
+
+
+
+<h2 class="section-title">11. Testing &amp; Validation</h2>
+
+<h3>Automated smoke tests</h3>
+<table>
+  <tr><th>Check</th><th>Method</th></tr>
+  <tr><td>Python syntax</td><td><code>py_compile.compile('app.py')</code></td></tr>
+  <tr><td>DB idempotence</td><td>Call <code>init_db()</code> twice on same DB — no error</td></tr>
+  <tr><td>Filter logic</td><td>Insert open/done/overdue tasks, assert each filter returns correct subset</td></tr>
+  <tr><td>Reminder detection</td><td>Insert past/future reminders, assert only past ones returned</td></tr>
+  <tr><td>/api/reminders route</td><td>Flask test client <code>GET /api/reminders</code> → assert JSON</td></tr>
+  <tr><td>No browser alert</td><td>Assert <code>window.alert</code> not in template</td></tr>
+  <tr><td>Emoji removal</td><td>Assert 🔴 🟡 🟢 not in template source</td></tr>
+  <tr><td>Attachment column</td><td>PRAGMA table_info assert <code>attachments</code> table exists</td></tr>
+</table>
+
+<h3>Manual browser checks performed</h3>
+<ul class="feat-list">
+  <li>Add a task with all fields — confirm it appears sorted by due date</li>
+  <li>Add a task with blank title — confirm it is silently ignored</li>
+  <li>Mark a task done — confirm green row, strikethrough, counter updates</li>
+  <li>Set a reminder 1 minute in the future — wait — confirm amber banner appears without refresh</li>
+  <li>Upload a PDF and an image to one task — confirm numbered list, both open correctly</li>
+  <li>Delete a task with attachments — confirm files removed from <code>uploads/</code></li>
+  <li>Set a task due date to yesterday — confirm red border and "Overdue!" label</li>
+  <li>Use all four filter tabs — confirm each shows correct subset</li>
+  <li>Progress bar — confirm % width matches done/total arithmetic</li>
+</ul>
+
+<div class="callout ok">
+  All automated checks passed. All manual flows verified in Chrome on Windows 10.
+</div>
+
+
+
+<h2 class="section-title">12. UI Screenshots</h2>
+<p style="margin-bottom:0.8rem;font-size:0.82rem;color:#777">
+  The mock-ups below are accurate representations of the application UI rendered in the browser.
+</p>
+
+<div class="mock-container">
+  <div class="mock-label">Figure 1 — Main page: progress block, task list with priorities, done and overdue rows</div>
+  <div class="mock">
+    <h4>Study Task List</h4>
+    <div style="border:1px solid #ddd;padding:0.5rem 0.7rem;margin-bottom:0.6rem;background:#fff">
+      <div style="font-size:1.5rem;font-weight:bold;color:#1e7e34">2 <span style="font-size:0.8rem;font-weight:normal;color:#555">/ 4 tasks completed</span></div>
+      <div style="font-size:0.75rem;color:#777;margin-bottom:0.3rem">50% done</div>
+      <div class="prog-wrap"><div class="prog-fill" style="width:50%"></div></div>
+    </div>
+    <div class="summary-row">
+      <span class="pill pill-blue">2 open</span>
+      <span class="pill pill-green">2 done</span>
+      <span class="pill" style="background:#fce8e8;color:#b91c1c;border-color:#f5b8b8">1 overdue</span>
+    </div>
+    <div class="mock-form" style="margin-top:0.5rem">
+      <input style="width:140px" />
+      <input type="date" style="width:110px" />
+      <select style="width:80px"><option>Medium</option></select>
+      <span style="font-size:10px;color:#444">Reminder: <input type="datetime-local" style="width:130px" /></span>
+      <button>Add</button>
+    </div>
+    <div class="tab-row">
+      <div class="tab active">All</div><div class="tab">Open</div><div class="tab">Done</div><div class="tab">Overdue</div>
+    </div>
+    <div class="task-row overdue-row">
+      <div class="task-info">
+        <div class="task-title"><span class="pri pri-high">High</span> Read Chapter 3</div>
+        <div class="task-meta">Due: 2026-11-30  · <span style="color:#c00;font-weight:bold">Overdue!</span></div>
+      </div>
+      <div class="task-btns"><button>Done</button><button>Delete</button></div>
+    </div>
+    <div class="task-row">
+      <div class="task-info">
+        <div class="task-title"><span class="pri pri-med">Medium</span> Write essay outline</div>
+        <div class="task-meta">Due: 2026-12-10  · Reminder: 2026-12-09 20:00</div>
+      </div>
+      <div class="task-btns"><button>Done</button><button>Delete</button></div>
+    </div>
+    <div class="task-row done-row">
+      <div class="task-info">
+        <div class="task-title"><span class="pri pri-low">Low</span> <s>Review lecture slides</s></div>
+        <div class="task-meta">Due: 2026-12-05</div>
+        <div class="att-section">1. lecture_slides.pdf  <button style="background:none;border:none;color:#999;font-size:9px;cursor:default">✕</button><br /><button style="padding:0.1rem 0.4rem;border:1px solid #bbb;background:#f0f0f0;font-size:9px;cursor:default;margin-top:3px">Upload</button></div>
+      </div>
+      <div class="task-btns"><button>Undo</button><button>Delete</button></div>
+    </div>
+    <div class="task-row done-row">
+      <div class="task-info">
+        <div class="task-title"><span class="pri pri-high">High</span> <s>Submit assignment 1</s></div>
+        <div class="task-meta">Due: 2026-12-01</div>
+      </div>
+      <div class="task-btns"><button>Undo</button><button>Delete</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mock-container" style="margin-top:1rem">
+  <div class="mock-label">Figure 2 — Amber reminder banner that appears at the bottom of the page</div>
+  <div class="mock">
+    <div style="height:60px;background:#f9f9f9;border:1px solid #eee;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:11px">… task list content …</div>
+    <div class="reminder-banner">
+      <div>Reminder due:<br />• Write essay outline</div>
+      <button style="padding:0.15rem 0.5rem;border:1px solid #c8860a;background:#fff;font-size:10px;color:#5a3e00;cursor:default">Dismiss</button>
+    </div>
+  </div>
+</div>
+
+<div class="mock-container" style="margin-top:1rem">
+  <div class="mock-label">Figure 3 — Overdue filter tab active, showing only past-due open tasks</div>
+  <div class="mock">
+    <div class="tab-row">
+      <div class="tab">All</div><div class="tab">Open</div><div class="tab">Done</div><div class="tab active">Overdue</div>
+    </div>
+    <div class="task-row overdue-row">
+      <div class="task-info">
+        <div class="task-title"><span class="pri pri-high">High</span> Read Chapter 3</div>
+        <div class="task-meta">Due: 2026-11-30  · <span style="color:#c00;font-weight:bold">Overdue!</span></div>
+      </div>
+      <div class="task-btns"><button>Done</button><button>Delete</button></div>
+    </div>
+  </div>
+</div>
+
+
+
+<h2 class="section-title">13. AI-Assisted Development Notes</h2>
+<p>
+  This project was built by <strong>Shardul Kulkarni</strong> using <strong>IBM Bob</strong>
+  following the Ask → Plan → Agent → Review cycle from the SRH CML workshop.
+</p>
+
+<table>
+  <tr><th>Phase</th><th>What was done</th></tr>
+  <tr><td>Ask</td><td>Explained existing Flask patterns, SQLite migration strategy, reminder polling options</td></tr>
+  <tr><td>Plan</td><td>Agreed on schema, routes, filter logic, UUID file naming before any code was written</td></tr>
+  <tr><td>Agent</td><td>Implemented each feature incrementally: core app → priority → filters → reminders → attachments → progress bar</td></tr>
+  <tr><td>Review</td><td>Smoke tests run after each milestone; human checked UI, corrected styling preferences, rejected browser alerts in favour of in-page banner</td></tr>
+</table>
+
+<h3>Human decisions &amp; corrections made</h3>
+<ul class="feat-list">
+  <li>Switched font from system-ui to Arial for simplicity</li>
+  <li>Removed emoji from priority dropdown after initial generation included them</li>
+  <li>Rejected <code>window.alert()</code> for reminders — requested in-page banner instead</li>
+  <li>Corrected green styling: requested the entire completed task row to be green, not just the button</li>
+  <li>Removed motivational text from progress label — kept only the percentage</li>
+</ul>
+
+<div class="callout">
+  <strong>Portfolio evidence:</strong> The incremental commit history, smoke test outputs, and
+  this documentation collectively satisfy the five CML portfolio evidence criteria:
+  task assigned, screenshots/commits, test evidence, corrections made, personal reflection.
+</div>
+
+<div class="callout ok" style="margin-top:1.5rem">
+  <strong>Repository:</strong> <a href="https://github.com/shardul-at-university/CML-BOB">https://github.com/shardul-at-university/CML-BOB</a><br />
+  All source code, commit history, and project files are available at the link above.
+</div>
+
+<footer>
+  Shardul Kulkarni  ·  SRH University Computer and Media Lab  ·  2026<br />
+  <a href="https://github.com/shardul-at-university/CML-BOB">github.com/shardul-at-university/CML-BOB</a>
+   ·  Made with IBM Bob
+</footer>
+</body>
+</html>

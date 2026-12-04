@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Task List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Study Task List</h1>
+
+    <!-- Big progress counter + bar -->
+    {% set total = open_count + done_count %}
+    {% set pct   = ((done_count / total * 100) | int) if total > 0 else 0 %}
+    <div class="progress-block">
+      <div class="progress-counter">
+        {{ done_count }} <span>/ {{ total }} tasks completed</span>
+      </div>
+      <div class="progress-label">{{ pct }}% done</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width: {{ pct }}%"></div>
+      </div>
+    </div>
+
+    <!-- Summary counts -->
+    <p class="summary">
+      <span class="badge open">{{ open_count }} open</span>
+      <span class="badge done-badge">{{ done_count }} done</span>
+      {% if overdue_count > 0 %}
+      <span class="badge overdue-badge">{{ overdue_count }} overdue</span>
+      {% endif %}
+    </p>
+
+    <!-- Add-task form -->
+    <form action="/add" method="post" class="add-form">
+      <input type="text" name="title" placeholder="Task title…" required>
+      <input type="date" name="due_date" required>
+      <select name="priority">
+        <option value="High">High</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <label class="reminder-label">
+        Reminder:
+        <input type="datetime-local" name="reminder_at">
+      </label>
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Filter tabs -->
+    <nav class="filter-nav">
+      <a href="/?filter=all"     class="{% if active == 'all'     %}active{% endif %}">All</a>
+      <a href="/?filter=open"    class="{% if active == 'open'    %}active{% endif %}">Open</a>
+      <a href="/?filter=done"    class="{% if active == 'done'    %}active{% endif %}">Done</a>
+      <a href="/?filter=overdue" class="{% if active == 'overdue' %}active{% endif %}">Overdue</a>
+    </nav>
+
+    <!-- Task list -->
+    {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+
+      {# Mark row overdue if past due date and not yet done #}
+      {% set is_overdue = (not task.done) and (task.due_date < today) %}
+
+      <li class="task-item
+                 {% if task.done %}done{% endif %}
+                 {% if is_overdue %}overdue{% endif %}">
+
+        <!-- Top row: priority badge + title + due date + reminder -->
+        <div class="task-info">
+          <span class="task-title">
+            <span class="priority-badge priority-{{ task.priority | lower }}">{{ task.priority }}</span>
+            {{ task.title }}
+          </span>
+          <span class="task-due">
+            Due: {{ task.due_date if task.due_date else '—' }}
+            {% if task.reminder_at %} &nbsp;· Reminder: {{ task.reminder_at | replace("T", " ") }}{% endif %}
+            {% if is_overdue %}<span class="overdue-label">Overdue!</span>{% endif %}
+          </span>
+        </div>
+
+        <!-- Right side: Done / Delete buttons -->
+        <div class="task-actions">
+          <form action="/done/{{ task.id }}" method="post">
+            <input type="hidden" name="filter" value="{{ active }}">
+            <button type="submit" class="btn-done">{% if task.done %}Undo{% else %}Done{% endif %}</button>
+          </form>
+          <form action="/delete/{{ task.id }}" method="post">
+            <input type="hidden" name="filter" value="{{ active }}">
+            <button type="submit" class="btn-delete">Delete</button>
+          </form>
+        </div>
+
+        <!-- Attachments section — full width below the main row -->
+        <div class="attachments">
+
+          {% set files = attachments.get(task.id, []) %}
+          {% if files %}
+          <ul class="file-list">
+            {% for att in files %}
+            <li>
+              <a href="/files/{{ att.stored_name }}" target="_blank">{{ att.original_name }}</a>
+              <form action="/delete_file/{{ att.id }}" method="post" class="inline-form">
+                <input type="hidden" name="filter" value="{{ active }}">
+                <button type="submit" class="btn-remove-file" title="Remove file">✕</button>
+              </form>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          <!-- Upload more files -->
+          <form action="/upload/{{ task.id }}" method="post"
+                enctype="multipart/form-data" class="upload-form">
+            <input type="hidden" name="filter" value="{{ active }}">
+            <label class="file-label">
+              Attach files:
+              <input type="file" name="files" multiple>
+            </label>
+            <button type="submit" class="btn-attach">Upload</button>
+          </form>
+
+        </div><!-- /attachments -->
+
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No tasks here. {% if active != 'all' %}Try the <a href="/?filter=all">All</a> tab.{% else %}Add one above!{% endif %}</p>
+    {% endif %}
+
+  </div><!-- /container -->
+
+  <!-- In-page reminder banner (hidden until a reminder is due) -->
+  <div id="reminder-banner" class="reminder-banner" style="display:none">
+    <div id="reminder-text"></div>
+    <button onclick="document.getElementById('reminder-banner').style.display='none'">Dismiss</button>
+  </div>
+
+  <script>
+    function checkReminders() {
+      fetch('/api/reminders')
+        .then(function(r) { return r.json(); })
+        .then(function(tasks) {
+          if (tasks.length === 0) return;
+          var banner = document.getElementById('reminder-banner');
+          var text   = document.getElementById('reminder-text');
+          var list   = tasks.map(function(t) { return '• ' + t; }).join('\n');
+          text.textContent = 'Reminder' + (tasks.length > 1 ? 's' : '') + ' due:\n' + list;
+          banner.style.display = 'flex';
+        });
+    }
+    checkReminders();                    // check immediately on page load
+    setInterval(checkReminders, 30000);  // then every 30 seconds
+  </script>
+
+</body>
+</html>
